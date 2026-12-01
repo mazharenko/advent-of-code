@@ -2,6 +2,16 @@
   <Folder Name="/Props/">
     <File Path="Directory.Packages.props" />
   </Folder>
+  <Folder Name="/agents/">
+    <File Path="AGENTS.md"/>
+    <File Path=".opencode/agent/aoc.md"/>
+  </Folder>
+  <Folder Name="/agents/skills/aoc-input/">
+    <File Path=".agents/skills/aoc-input/SKILL.md"/>
+  </Folder>
+  <Folder Name="/agents/skills/aoc-query/">
+    <File Path=".agents/skills/aoc-query/SKILL.md"/>
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Common/Common.csproj" />
     <Project Path="src\aoc\aoc.csproj" />
