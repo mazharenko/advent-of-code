@@ -21,7 +21,7 @@ var rootCommand = new RootCommand { runCommand, examplesCommand };
 
 rootCommand.SetAction(async _ =>
 {
-	var year = new mazharenko.AoCAgent.GeneratedAgent.Year2025();
+	var year = new mazharenko.AoCAgent.GeneratedAgent.Year2026();
 	await new mazharenko.AoCAgent.Runner().Run(year);
 });
 
