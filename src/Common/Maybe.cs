@@ -1,110 +1,49 @@
 namespace Common;
 
-public class NoneMaybe
+public record None;
+
+public record Some<T>(T Value)
 {
+	public static implicit operator Some<T>(T value) => new(value);
 }
 
-public struct Maybe
+public union Maybe<T>(None, Some<T>) : IEquatable<Maybe<T>>
 {
-	public static NoneMaybe None { get; } = new();
-
-	public static Maybe<T> Some<T>(T value) => new(value);
-}
-
-public struct Maybe<T> : IEquatable<Maybe<T>>
-{
-	public static Maybe<T> None = new();
-
-	public bool HasValue { get; }
-	private readonly T value;
-
-	public T Value
-	{
-		get
-		{
-			if (!HasValue) throw new InvalidOperationException("Maybe wasn't set value");
-			return value;
-		}
-	}
-
-	public Maybe(T value) : this()
-	{
-		HasValue = true;
-		this.value = value;
-	}
-
-	public override string ToString()
-	{
-		return (HasValue ? Value!.ToString() : "None")!;
-	}
-
-	// ReSharper disable once UnusedParameter.Global
-	public static implicit operator Maybe<T>(NoneMaybe none) => None;
-
-	public static implicit operator Maybe<T>(T value) => new(value);
-
-	public static bool operator ==(Maybe<T> maybeX, T y)
-	{
-		return maybeX.Equals(y);
-	}
-
-	public static bool operator !=(Maybe<T> maybeX, T y)
-	{
-		return !maybeX.Equals(y);
-	}
-
-	public static bool operator ==(T x, Maybe<T> maybeY)
-	{
-		return maybeY.Equals(x);
-	}
-
-	public static bool operator !=(T x, Maybe<T> maybeY)
-	{
-		return !maybeY.Equals(x);
-	}
-
-	public static bool operator ==(Maybe<T> x, Maybe<T> maybeY)
-	{
-		return maybeY.Equals(x);
-	}
-
-	public static bool operator !=(Maybe<T> x, Maybe<T> maybeY)
-	{
-		return !maybeY.Equals(x);
-	}
-
+	public static implicit operator Maybe<T>(T value) => new Some<T>(value);
 	public bool Equals(Maybe<T> other)
 	{
-		if (!HasValue && !other.HasValue) return true;
-		if (HasValue != other.HasValue) return false;
-		return EqualityComparer<T>.Default.Equals(value, other.value);
-	}
-
-	public bool Equals(T other)
-	{
-		if (!HasValue) return false;
-		return EqualityComparer<T>.Default.Equals(value, other);
+		return (this, other) switch
+		{
+			(None, None) => true,
+			(Some<T> thisSome, Some<T> otherSome) => thisSome.Equals(otherSome),
+			_ => false
+		};
 	}
 
 	public override bool Equals(object? obj)
 	{
-		switch (obj)
-		{
-			case Maybe<T> other:
-				return Equals(other);
-			case T other:
-				return Equals(other);
-			default:
-				return false;
-		}
+		return obj is Maybe<T> other && Equals(other);
 	}
 
 	public override int GetHashCode()
 	{
-		unchecked
-		{
-			if (!HasValue) return 0;
-			return EqualityComparer<T>.Default.GetHashCode(value!) * 397;
-		}
+		return Value?.GetHashCode() ?? 0;
 	}
+
+	public static bool operator ==(Maybe<T> left, Maybe<T> right)
+	{
+		return left.Equals(right);
+	}
+
+	public static bool operator !=(Maybe<T> left, Maybe<T> right)
+	{
+		return !left.Equals(right);
+	}
+}
+
+public struct Maybe
+{
+	public static None None { get; } = new();
+
+	public static Some<T> Some<T>(T value) => new(value);
 }

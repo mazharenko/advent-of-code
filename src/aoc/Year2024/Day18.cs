@@ -52,9 +52,9 @@ internal partial class Day18
 				switch (RunSearch(blockingBytes))
 				{
 					case Found<V<int>> (var path):
-						wonPositions.UnionWith(path.PathList.Select(pi => pi.Item));
+					wonPositions.UnionWith(path.PathList.Select(pi => pi.Item));
 						break;
-					case NotFound<V<int>>:
+					case NotFound:
 						return $"{anotherByte.X},{anotherByte.Y}";
 				}
 			}

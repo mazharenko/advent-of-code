@@ -55,8 +55,8 @@ internal partial class Day09
 
 			var outers =
 				input.Prepend(input[^1]).Append(input[0])
-					.Window(3)
-					.Choose(j =>
+					// todo type arguments?
+					.Window(3).Choose<IList<V<long>>, V<long>>(j =>
 					{
 						var prev = j[0];
 						var current = j[1];

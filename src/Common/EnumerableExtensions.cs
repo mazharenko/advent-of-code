@@ -1,3 +1,5 @@
+using MoreLinq;
+
 namespace Common;
 
 public static class EnumerableExtensions
@@ -29,8 +31,10 @@ public static class EnumerableExtensions
 		public IEnumerable<TRes> Choose<TRes>(Func<T, Maybe<TRes>> chooser)
 		{
 			return source.Select(chooser)
-				.Where(m => m.HasValue)
-				.Select(m => m.Value);
+				.Choose(m => m switch {
+					Some<TRes> some => (true, some.Value),
+					None => (false, default!)
+				});
 		}
 	}
 }

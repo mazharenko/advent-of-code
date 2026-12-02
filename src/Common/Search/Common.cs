@@ -1,3 +1,5 @@
+using System.Net.Http.Headers;
+
 namespace Common.Search;
 
 public readonly record struct PathItem<T>(T Item, int Len);
@@ -8,7 +10,9 @@ public readonly record struct Path<T>(L<PathItem<T>> PathList)
 	public int Len => PathList.Head.Len;
 }
 
-public abstract record Result<T>;
+public record Found<T>(Path<T> Path);
+public record NotFound;
+public union Result<T>(Found<T>, NotFound);
 
 public static class ResultExtensions
 {
@@ -17,8 +21,7 @@ public static class ResultExtensions
 		return result switch
 		{
 			Found<T> found => onFound(found.Path),
-			NotFound<T> => onNotFound(),
-			_ => throw new ArgumentOutOfRangeException(nameof(result))
+			NotFound => onNotFound(),
 		};
 	}
 
@@ -29,21 +32,20 @@ public static class ResultExtensions
 			case Found<T> found:
 				onFound(found.Path);
 				break;
-			case NotFound<T>:
+			case NotFound:
 				onNotFound();
 				break;
-			default:
-				throw new ArgumentOutOfRangeException(nameof(result));
 		}
 	}
 
 	public static Path<T> AsFound<T>(this Result<T> result) =>
-		Match(result, p => p, () => throw new InvalidOperationException("The result was not 'Found'"));
+		result switch
+		{
+			Found<T> found => found.Path,
+			NotFound => throw new InvalidOperationException("The result was not 'Found'")
+		};
 }
 
-public record Found<T>(Path<T> Path) : Result<T>;
-
-public record NotFound<T> : Result<T>;
 
 public interface IAdjacency<T>
 {

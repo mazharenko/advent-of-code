@@ -29,7 +29,7 @@ public static class PathEnumerableExtensions
 				return new Found<T>(path);
 		}
 		
-		return new NotFound<T>();
+		return new NotFound();
 	}
 	
 	public static IEnumerable<T> Items<T>(this IEnumerable<Path<T>> paths)
