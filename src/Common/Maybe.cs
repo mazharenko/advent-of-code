@@ -5,6 +5,8 @@ public record None;
 public record Some<T>(T Value)
 {
 	public static implicit operator Some<T>(T value) => new(value);
+
+	public Maybe<T> Wrap() => new(this);
 }
 
 public union Maybe<T>(None, Some<T>) : IEquatable<Maybe<T>>

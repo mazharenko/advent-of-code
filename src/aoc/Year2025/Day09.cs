@@ -55,8 +55,7 @@ internal partial class Day09
 
 			var outers =
 				input.Prepend(input[^1]).Append(input[0])
-					// todo type arguments?
-					.Window(3).Choose<IList<V<long>>, V<long>>(j =>
+					.Window(3).Choose(j =>
 					{
 						var prev = j[0];
 						var current = j[1];
@@ -66,7 +65,7 @@ internal partial class Day09
 
 						if (direction == V.Create(0L, 1L)) // cw 
 							if (nextDir == prevDir.RotateCw()) // convex
-								return Maybe.Some(current - nextDir + prevDir);
+								return Maybe.Some(current - nextDir + prevDir).Wrap();
 							else if (nextDir.Dir() == prevDir.Dir().RotateCcw()) // concave
 								return Maybe.Some(current + nextDir - prevDir);
 
