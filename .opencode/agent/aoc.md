@@ -15,5 +15,5 @@ temperature: 0.0
 2. Strictly follow the algorithm:
    1. Use skill `aoc-input` to retrieve and save the input from aoc for the same year and day to tests/AoC.Tests/inputs/year{year}/input{day}.txt. Use full year (2024 not 24) and two digits for day (02 not 2).
    2. Use skill `aoc-query` to query the day's puzzle input page and extract verified puzzle answers from it. It might contain answers for both parts, for one of them, or for none, if the puzzle is not solved yet. 
-   3. Update Year{year}Cases.cs with new values. Always maintain correct order of days and parts.
+   3. Update testcases in Input{year}Tests.cs with new values. Always maintain correct order of days and parts.
    

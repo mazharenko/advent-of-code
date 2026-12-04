@@ -1,0 +1,21 @@
+using System.Collections;
+using mazharenko.AoCAgent.Generator;
+
+namespace AoC.Tests;
+
+[TestFixture]
+[GenerateInputTests(2026, nameof(TestCases))]
+internal partial class Input2026Tests
+{
+	public static IEnumerable TestCases()
+	{
+		yield return new PartInputCaseData(1, 1, "147517440");
+		yield return new PartInputCaseData(1, 2, "333520242");
+		yield return new PartInputCaseData(2, 1, "3415");
+		yield return new PartInputCaseData(2, 2, "5467");
+		yield return new PartInputCaseData(3, 1, "361");
+		yield return new PartInputCaseData(3, 2, "1880");
+		yield return new PartInputCaseData(4, 1, "7823");
+		yield return new PartInputCaseData(4, 2, "1803");
+	}
+}

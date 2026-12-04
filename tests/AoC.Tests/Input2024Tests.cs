@@ -1,10 +1,13 @@
-﻿using System.Collections;
+using System.Collections;
+using mazharenko.AoCAgent.Generator;
 
 namespace AoC.Tests;
 
-public class Year2024Cases : IEnumerable
+[TestFixture]
+[GenerateInputTests(2024, nameof(TestCases))]
+internal partial class Input2024Tests
 {
-	public IEnumerator GetEnumerator()
+	public static IEnumerable TestCases()
 	{
 		yield return new PartInputCaseData(1, 1, "1889772");
 		yield return new PartInputCaseData(1, 2, "23228917");
