@@ -12,7 +12,7 @@ internal partial class Day07
 
 		public int Solve(M<char> input)
 		{
-			var start = input.AsEnumerable().First(x => x.element == 'S').point;
+			var start = input.ToEnumerable().First(x => x.element == 'S').point;
 			
 			var beamYs = new HashSet<int> { start.Y };
 			var splits = 0;
@@ -46,7 +46,7 @@ internal partial class Day07
 
 		public long Solve(M<char> input)
 		{
-			var start = input.AsEnumerable() .First(x => x.element == 'S').point;
+			var start = input.ToEnumerable() .First(x => x.element == 'S').point;
 
 			var beamYs = new long[input.Width];
 				

@@ -33,7 +33,7 @@ internal partial class Day06
 		
 		public int Solve(M<char> input)
 		{
-			var (guardPosition, _) = input.AsEnumerable().Single(x => x.element == '^');
+			var (guardPosition, _) = input.ToEnumerable().Single(x => x.element == '^');
 
 			return WalkUntilOutside(input, guardPosition, Directions.Up)
 				.Select(x => x.pos)
@@ -51,7 +51,7 @@ internal partial class Day06
 
 		public int Solve(M<char> input)
 		{
-			var (guardPosition, _) = input.AsEnumerable().Single(x => x.element == '^');
+			var (guardPosition, _) = input.ToEnumerable().Single(x => x.element == '^');
 			var originalVisited =
 				WalkUntilOutside(input, guardPosition, Directions.Up)
 					.Select(x => x.pos).Distinct();

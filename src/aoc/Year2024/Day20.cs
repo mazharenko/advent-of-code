@@ -14,16 +14,16 @@ internal partial class Day20
 	private static int Solve(M<char> map, int shortcutLength)
 	{
 		var shortcuts =
-			map.AsEnumerable().Where(x => x.element != '#')
+			map.ToEnumerable().Where(x => x.element != '#')
 				.SelectMany(x =>
-					map.AsEnumerable().Where(y => y.element != '#')
+					map.ToEnumerable().Where(y => y.element != '#')
 						.Where(y => x.point.MDist(y.point) <= shortcutLength)
 						.Select(y => (start: x.point, end: y.point))
 				)
 				.ToList();
 
-		var start = map.AsEnumerable().Single(x => x.element == 'S').point;
-		var end = map.AsEnumerable().Single(x => x.element == 'E').point;
+		var start = map.ToEnumerable().Single(x => x.element == 'S').point;
+		var end = map.ToEnumerable().Single(x => x.element == 'E').point;
 
 		var forward = Dijkstra.StartWith(start)
 			.WithAdjacency(x =>

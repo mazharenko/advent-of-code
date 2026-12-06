@@ -15,8 +15,8 @@ public static class V
 			return Create(T.CreateChecked(T.Sign(p.X)), T.CreateChecked(T.Sign(p.Y)));
 		}
 
-		public V<T> RotateCw() => Create(p.Y, -p.X);
-		public V<T> RotateCcw() => Create(-p.Y, p.X);
+		public V<T> RotateCw() => p * VTransform<T>.RotateCw;
+		public V<T> RotateCcw() => p * VTransform<T>.RotateCcw;
 
 		public T MDist(V<T> v2)
 		{
@@ -99,6 +99,17 @@ public record V<T>(T X, T Y) where T : INumber<T>
 	public static V<T> operator *(V<T> v1, int n)
 	{
 		return new V<T>(v1.X * T.CreateChecked(n), v1.Y * T.CreateChecked(n));
+	}
+
+	public static V<T> operator *(V<T> v, M<T> m)
+	{
+		if (m.Height != 2 || m.Width != 2)
+			throw new ArgumentException("Matrix must be 2x2 to multiply with a 2D vector.", nameof(m));
+
+		return new V<T>(
+			v.X * m[0, 0] + v.Y * m[1, 0],
+			v.X * m[0, 1] + v.Y * m[1, 1]
+		);
 	}
 
 	public static V<T> operator -(V<T> v)

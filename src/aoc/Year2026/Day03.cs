@@ -7,6 +7,7 @@ internal partial class Day03
 	public ISet<V<int>> Parse(string input)
 	{
 		return Character.AnyChar.Map().Parse(input)
+			.ToEnumerable()
 			.Choose(x => x.element switch
 			{
 				'#' => Maybe.Some(x.point).Wrap(),

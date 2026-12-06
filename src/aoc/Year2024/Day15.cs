@@ -24,7 +24,7 @@ internal abstract partial class Day15
 			.Select(t =>
 			{
 				var (map, moves) = t;
-				var allPoints = map.AsEnumerable().ToArray();
+				var allPoints = map.ToEnumerable().ToArray();
 				var robot = allPoints.Single(x => x.element == '@').point;
 				var walls = allPoints.Where(x => x.element == '#').Select(x => x.point).ToArray();
 				var stones = allPoints.Where(x => x.element == 'O').Select(x => x.point).ToArray();

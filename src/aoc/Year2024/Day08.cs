@@ -35,7 +35,7 @@ internal partial class Day08
 		public int Solve(M<char> input)
 		{
 			var allAntennas = input
-				.AsEnumerable()
+				.ToEnumerable()
 				.Where(x => x.element != '.')
 				.ToLookup(x => x.element, x => x.point);
 
@@ -64,7 +64,7 @@ internal partial class Day08
 		public int Solve(M<char> input)
 		{
 			var allAntennas = input
-				.AsEnumerable()
+				.ToEnumerable()
 				.Where(x => x.element != '.')
 				.ToLookup(x => x.element, x => x.point);
 

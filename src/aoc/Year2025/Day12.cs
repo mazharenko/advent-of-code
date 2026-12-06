@@ -23,7 +23,7 @@ internal partial class Day12
 
 		public int Solve((M<char>[] shapes, (int X, int Y, int[] quantity)[] regions) input)
 		{
-			var shapeCounts = input.shapes.Select(m => m.AsEnumerable().Count(x => x.element == '#')).ToArray();
+			var shapeCounts = input.shapes.Select(m => m.ToEnumerable().Count(x => x.element == '#')).ToArray();
 			if (!input.shapes.All(shape => shape is { Height: 3, Width: 3 }))
 				throw new InvalidOperationException();
 			

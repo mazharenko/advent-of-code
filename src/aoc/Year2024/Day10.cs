@@ -25,7 +25,7 @@ internal partial class Day10
 
 		public int Solve(M<int> input)
 		{
-			var trailHeads = input.AsEnumerable().Where(x => x.element == 0).ToArray();
+			var trailHeads = input.ToEnumerable().Where(x => x.element == 0).ToArray();
 
 			return trailHeads.Sum(head =>
 			{
@@ -55,7 +55,7 @@ internal partial class Day10
 
 		public int Solve(M<int> input)
 		{
-			var trailHeads = input.AsEnumerable().Where(x => x.element == 0).ToArray();
+			var trailHeads = input.ToEnumerable().Where(x => x.element == 0).ToArray();
 
 			return trailHeads.Sum(head =>
 			{

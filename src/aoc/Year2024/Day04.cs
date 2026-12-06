@@ -23,7 +23,7 @@ internal partial class Day04
 
 	private static int CountFormations(M<char> input, M<char>[] formations)
 	{
-		return input.AsEnumerable()
+		return input.ToEnumerable()
 			.Sum(x =>
 				formations.Count(xmas => input.CompareFromSafe(x.point.X, x.point.Y, xmas, (c, xmasc) => xmasc == '.' || xmasc == c))
 			);

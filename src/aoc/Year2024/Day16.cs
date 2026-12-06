@@ -68,8 +68,8 @@ internal partial class Day16
 
 		public int Solve(M<char> input)
 		{
-			var start = input.AsEnumerable().Single(x => x.element == 'S');
-			var finish = input.AsEnumerable().Single(x => x.element == 'E');
+			var start = input.ToEnumerable().Single(x => x.element == 'S');
+			var finish = input.ToEnumerable().Single(x => x.element == 'E');
 
 			return Dijkstra.StartWith((start.point, direction: Directions.E))
 				.WithAdjacency(arg => Adjacency(arg, input))
@@ -88,8 +88,8 @@ internal partial class Day16
 
 		public int Solve(M<char> input)
 		{
-			var start = input.AsEnumerable().Single(x => x.element == 'S');
-			var finish = input.AsEnumerable().Single(x => x.element == 'E');
+			var start = input.ToEnumerable().Single(x => x.element == 'S');
+			var finish = input.ToEnumerable().Single(x => x.element == 'E');
 
 			return Dijkstra.StartWith((start.point, direction: Directions.E))
 				.WithAdjacency(x => Adjacency(x, input))

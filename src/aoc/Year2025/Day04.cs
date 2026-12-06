@@ -18,7 +18,7 @@ internal partial class Day04
 
 		public int Solve(M<char> input)
 		{
-			return input.AsEnumerable()
+			return input.ToEnumerable()
 				.Where(x => x.element == '@')
 				.Count(x =>
 					{
@@ -54,7 +54,7 @@ internal partial class Day04
 
 		public int Solve(M<char> input)
 		{
-			return TryRemoveRolls(input, input.AsEnumerable().Select(x => x.point).ToArray());
+			return TryRemoveRolls(input, input.ToEnumerable().Select(x => x.point).ToArray());
 		}
 	}
 	

@@ -28,7 +28,7 @@ internal partial class Day12
 	{
 		public int Solve(M<char> input)
 		{
-			var remainingPlots = input.AsEnumerable().Select(x => x.point).ToHashSet();
+			var remainingPlots = input.ToEnumerable().Select(x => x.point).ToHashSet();
 
 			var price = 0;
 			while (remainingPlots.Count != 0)
@@ -99,7 +99,7 @@ internal partial class Day12
 
 		public int Solve(M<char> input)
 		{
-			var remainingPoints = input.AsEnumerable().ToHashSet();
+			var remainingPoints = input.ToEnumerable().ToHashSet();
 
 			var price = 0;
 			while (remainingPoints.Count != 0)
