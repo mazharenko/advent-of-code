@@ -6,17 +6,22 @@ public static class Dijkstra
 {
 	public static DijkstraBuilder<T, T> StartWith<T>(T start) where T : notnull
 	{
+		return new DijkstraBuilder<T, T>([start], x => x);
+	}
+	public static DijkstraBuilder<T, T> StartWith<T>(IEnumerable<T> start) where T : notnull
+	{
 		return new DijkstraBuilder<T, T>(start, x => x);
 	}
 }
 
-public class Dijkstra<T, TKey>(T start, IAdjacency<T> adjacency, Func<T, TKey> keyFunction)
+public class Dijkstra<T, TKey>(IEnumerable<T> start, IAdjacency<T> adjacency, Func<T, TKey> keyFunction)
 	: IEnumerable<Path<T>> where TKey : notnull where T : notnull
 {
 	public IEnumerable<Path<T>> WithoutRelaxation()
 	{
 		var queue = new PriorityQueue<Path<T>, int>();
-		queue.Enqueue(new Path<T>(L.Singleton(new PathItem<T>(start, 0))), 0);
+		foreach (var t in start) 
+			queue.Enqueue(new Path<T>(L.Singleton(new PathItem<T>(t, 0))), 0);
 		while (true)
 		{
 			if (queue.Count == 0)
@@ -39,8 +44,12 @@ public class Dijkstra<T, TKey>(T start, IAdjacency<T> adjacency, Func<T, TKey> k
 	{
 		var foundPaths = new Dictionary<TKey, List<Path<T>>>();
 		var queue = new PriorityQueue<(T, int), int>();
-		foundPaths[keyFunction(start)] = [new Path<T>(L.Singleton(new PathItem<T>(start, 0)))];
-		queue.Enqueue((start, 0), 0);
+		foreach (var t in start)
+		{
+			foundPaths[keyFunction(t)] = [new Path<T>(L.Singleton(new PathItem<T>(t, 0)))];
+			queue.Enqueue((t, 0), 0);
+		}
+
 		while (true)
 		{
 			if (queue.Count == 0)
@@ -86,8 +95,12 @@ public class Dijkstra<T, TKey>(T start, IAdjacency<T> adjacency, Func<T, TKey> k
 	{
 		var foundPaths = new Dictionary<TKey, Path<T>>();
 		var queue = new PriorityQueue<(T, int), int>();
-		foundPaths[keyFunction(start)] = new Path<T>(L.Singleton(new PathItem<T>(start, 0)));
-		queue.Enqueue((start, 0), 0);
+		foreach (var t in start)
+		{
+			foundPaths[keyFunction(t)] = new Path<T>(L.Singleton(new PathItem<T>(t, 0)));
+			queue.Enqueue((t, 0), 0);
+		}
+
 		while (true)
 		{
 			if (queue.Count == 0)

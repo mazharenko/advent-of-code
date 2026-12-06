@@ -1,6 +1,6 @@
 namespace Common.Search;
 
-public class DijkstraBuilder<T, TKey>(T start, Func<T, TKey> keyFunction) where T : notnull where TKey : notnull
+public class DijkstraBuilder<T, TKey>(IEnumerable<T> start, Func<T, TKey> keyFunction) where T : notnull where TKey : notnull
 {
 	public DijkstraBuilder<T, TNewKey> WithKey<TNewKey>(Func<T, TNewKey> key) where TNewKey : notnull
 	{
