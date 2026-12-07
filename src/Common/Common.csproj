@@ -9,6 +9,7 @@
     <ItemGroup>
       <PackageReference Include="Superpower" />
       <PackageReference Include="morelinq" />
+      <PackageReference Include="Microsoft.Z3" />
     </ItemGroup>
 
 </Project>

@@ -96,6 +96,10 @@ public record V<T>(T X, T Y) where T : INumber<T>
 		return new V<T>(v1.X * n, v1.Y * n);
 	}
 	
+	public static V<T> operator /(V<T> v1, T n)
+	{
+		return new V<T>(v1.X / n, v1.Y / n);
+	}
 	public static V<T> operator *(V<T> v1, int n)
 	{
 		return new V<T>(v1.X * T.CreateChecked(n), v1.Y * T.CreateChecked(n));
