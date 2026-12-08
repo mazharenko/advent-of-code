@@ -23,5 +23,7 @@ internal partial class Input2026Tests
 		yield return new PartInputCaseData(6, 2, "27,45");
 		yield return new PartInputCaseData(7, 1, "11342,15364");
 		yield return new PartInputCaseData(7, 2, "11005,11361");
+		yield return new PartInputCaseData(8, 1, "ckscvtksgnvtkwks");
+		yield return new PartInputCaseData(8, 2, "kwcgnvvcsgnvtkwc");
 	}
 }
