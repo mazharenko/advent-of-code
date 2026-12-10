@@ -2,19 +2,19 @@ using System.Collections;
 
 namespace Common.Search;
 
-public static class Dijkstra
+public static class Search
 {
-	public static DijkstraBuilder<T, T> StartWith<T>(T start) where T : notnull
+	public static SearchBuilder<T, T> StartWith<T>(T start) where T : notnull
 	{
-		return new DijkstraBuilder<T, T>([start], x => x);
+		return new SearchBuilder<T, T>([start], x => x);
 	}
-	public static DijkstraBuilder<T, T> StartWith<T>(IEnumerable<T> start) where T : notnull
+	public static SearchBuilder<T, T> StartWithMany<T>(IEnumerable<T> start) where T : notnull
 	{
-		return new DijkstraBuilder<T, T>(start, x => x);
+		return new SearchBuilder<T, T>(start, x => x);
 	}
 }
 
-public class Dijkstra<T, TKey>(IEnumerable<T> start, IAdjacency<T> adjacency, Func<T, TKey> keyFunction)
+public class Search<T, TKey>(IEnumerable<T> start, IAdjacency<T> adjacency, Func<T, TKey> keyFunction)
 	: IEnumerable<Path<T>> where TKey : notnull where T : notnull
 {
 	public IEnumerable<Path<T>> WithoutRelaxation()
@@ -91,6 +91,43 @@ public class Dijkstra<T, TKey>(IEnumerable<T> start, IAdjacency<T> adjacency, Fu
 		}
 	}
 
+	public IEnumerable<Path<T>> WithHeuristic(Func<T, int> heuristic)
+	{
+		var foundPaths = new Dictionary<TKey, Path<T>>();
+		var queue = new PriorityQueue<(T, int), int>();
+		foreach (var t in start)
+		{
+			foundPaths[keyFunction(t)] = new Path<T>(L.Singleton(new PathItem<T>(t, 0)));
+			queue.Enqueue((t, 0), 0);
+		}
+
+		while (true)
+		{
+			if (queue.Count == 0)
+				yield break;
+
+			var (current, currentDist) = queue.Dequeue();
+
+			var currentPath = foundPaths[keyFunction(current)];
+			if (currentDist > currentPath.Len)
+				continue;
+
+			yield return foundPaths[keyFunction(current)];
+
+			var adjacent = adjacency.GetAdjacent(current);
+			foreach (var (next, nextDistance) in adjacent)
+			{
+				if (!foundPaths.TryGetValue(keyFunction(next), out var previouslyFoundNextPath)
+				    || previouslyFoundNextPath.Len > nextDistance + currentDist)
+				{
+					foundPaths[keyFunction(next)] =
+						new Path<T>(currentPath.PathList.Prepend(new PathItem<T>(next, nextDistance + currentDist)));
+					queue.Enqueue((next, nextDistance + currentDist), nextDistance + currentDist + heuristic(next));
+				}
+			}
+		}
+	}
+	
 	public IEnumerator<Path<T>> GetEnumerator()
 	{
 		var foundPaths = new Dictionary<TKey, Path<T>>();

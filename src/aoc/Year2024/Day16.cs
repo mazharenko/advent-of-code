@@ -71,7 +71,7 @@ internal partial class Day16
 			var start = input.ToEnumerable().Single(x => x.element == 'S');
 			var finish = input.ToEnumerable().Single(x => x.element == 'E');
 
-			return Dijkstra.StartWith((start.point, direction: Directions.E))
+			return Search.StartWith((start.point, direction: Directions.E))
 				.WithAdjacency(arg => Adjacency(arg, input))
 				.FindTarget(state => state.point == finish.point)
 				.Len;
@@ -91,7 +91,7 @@ internal partial class Day16
 			var start = input.ToEnumerable().Single(x => x.element == 'S');
 			var finish = input.ToEnumerable().Single(x => x.element == 'E');
 
-			return Dijkstra.StartWith((start.point, direction: Directions.E))
+			return Search.StartWith((start.point, direction: Directions.E))
 				.WithAdjacency(x => Adjacency(x, input))
 				.AllShortestPaths()
 				.FindTarget(x => x.point == finish.point)

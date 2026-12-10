@@ -17,6 +17,19 @@ public class M<T>(T[,] map) : IEquatable<M<T>>
 			yield return (V.Create(i, j), map[i, j]);
 	}
 
+	public IEnumerable<V<int>> Positions(Func<T, bool> elementCondition)
+	{
+		for (var i = 0; i < Height; i++)
+		for (var j = 0; j < Width; j++)
+			if (elementCondition(map[i, j]))
+				yield return V.Create(i, j);
+	}
+	
+	public IEnumerable<V<int>> Positions(T element)
+	{
+		return Positions(i => Equals(element, i));
+	}
+
 	public T this[V<int> p]
 	{
 		get => map[p.X, p.Y];

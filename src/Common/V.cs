@@ -8,6 +8,12 @@ public static class V
 	{
 		return new V<T>(x, y);
 	}
+
+	public static V<T> Zero<T>() where T : INumber<T>
+	{
+		return new V<T>(T.Zero, T.Zero);
+	}
+
 	extension<T>(V<T> p) where T : INumber<T>
 	{
 		public V<T> Dir()
@@ -22,6 +28,9 @@ public static class V
 		{
 			return T.Abs(p.X - v2.X) + T.Abs(p.Y - v2.Y);
 		}
+
+		public V<T>[] Area4() => [.. Directions.All4().Select(d => p + d)];
+		public V<T>[] Area8() => [.. Directions.All8().Select(d => p + d)];
 	}
 
 	public static double Dist<T>(this V<T> v1, V<T> v2) where T : INumber<T>

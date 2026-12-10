@@ -1,5 +1,3 @@
-using System.Net.Http.Headers;
-
 namespace Common.Search;
 
 public readonly record struct PathItem<T>(T Item, int Len);
@@ -7,6 +5,7 @@ public readonly record struct PathItem<T>(T Item, int Len);
 public readonly record struct Path<T>(L<PathItem<T>> PathList)
 {
 	public T HeadItem { get; } = PathList.Head.Item;
+	public bool IsEmpty => PathList.IsEmpty;
 	public int Len => PathList.Head.Len;
 }
 

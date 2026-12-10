@@ -25,13 +25,13 @@ internal partial class Day20
 		var start = map.ToEnumerable().Single(x => x.element == 'S').point;
 		var end = map.ToEnumerable().Single(x => x.element == 'E').point;
 
-		var forward = Dijkstra.StartWith(start)
+		var forward = Search.StartWith(start)
 			.WithAdjacency(x =>
 				Directions.All4().Select(d => d + x)
 					.Where(y => map[y] != '#'))
 			.ToDictionary(path => path.HeadItem, path => path.Len);
 
-		var backward = Dijkstra.StartWith(end)
+		var backward = Search.StartWith(end)
 			.WithAdjacency(x =>
 				Directions.All4().Select(d => d + x)//todo: extension
 					.Where(y => map[y] != '#'))

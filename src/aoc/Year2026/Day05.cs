@@ -46,7 +46,7 @@ internal partial class Day05
 
 		public int Solve(Button[] input)
 		{
-			return Dijkstra.StartWith((display: 0, pressed: 0))
+			return Search.StartWith((display: 0, pressed: 0))
 				.WithAdjacency(state =>
 				{
 					if (state.pressed == 3)
@@ -69,7 +69,7 @@ internal partial class Day05
 
 		public int Solve(Button[] input)
 		{
-			return Dijkstra.StartWith(0)
+			return Search.StartWith(0)
 				.WithAdjacency(display =>
 				{
 					return input.Choose(button => button(display) is var newDisplay && newDisplay <= 9999

@@ -44,7 +44,7 @@ internal partial class Day06
 
 			var corners = map.Keys.Where(x => map[x].Count == 2);
 
-			return Dijkstra.StartWith(corners)
+			return Search.StartWithMany(corners)
 				.WithAdjacency(x => map[x])
 				.Last()
 				.HeadItem;
@@ -75,13 +75,13 @@ internal partial class Day06
 			var randomCorner = map.Keys.FirstOrDefault(x => map[x].Count == 2);
 
 			var anotherCornerPath =
-				Dijkstra.StartWith(randomCorner)
+				Search.StartWith(randomCorner)
 					.WithAdjacency(x => map[x].Where(y => map[y].Count is 2 or 3))
 					.FindTarget(x => map[x].Count == 2 && x != randomCorner)
 					.PathList.Select(p => (id: p.Item, coordinate: V.Create(0, p.Len)))
 					.ToList();
 
-			var coords = Dijkstra.StartWith([.. anotherCornerPath])
+			var coords = Search.StartWithMany([.. anotherCornerPath])
 				.WithKey(x => x.id)
 				.WithAdjacency(x => map[x.id].Select(y => (y, x.coordinate + Directions.Down)))
 				.ToDictionary(x => x.HeadItem.id, x => x.HeadItem.coordinate);

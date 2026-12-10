@@ -30,7 +30,7 @@ internal partial class Day10
 			return trailHeads.Sum(head =>
 			{
 				return 
-					Dijkstra.StartWith(head.point)
+					Search.StartWith(head.point)
 						.WithAdjacency(new MapAdjacency(input))
 						.Items()
 						.Where(p => input[p] == 9)
@@ -59,7 +59,7 @@ internal partial class Day10
 
 			return trailHeads.Sum(head =>
 			{
-				return Dijkstra
+				return Search
 					.StartWith(head.point)
 					// the Adjacency guarantees that the graph search won't blow up, but we need all the paths
 					//.WithoutTrackingVisited()
