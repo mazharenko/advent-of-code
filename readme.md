@@ -2,6 +2,21 @@
 
 Here are my solutions for the [Advent of Code event](https://adventofcode.com/).
 
+## :two::zero::two::six:
+
+<a href="src/aoc/Year2026/Day01.cs"><img src=".aoc_tiles/tiles/2026/01.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day02.cs"><img src=".aoc_tiles/tiles/2026/02.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day03.cs"><img src=".aoc_tiles/tiles/2026/03.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day04.cs"><img src=".aoc_tiles/tiles/2026/04.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day05.cs"><img src=".aoc_tiles/tiles/2026/05.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day06.cs"><img src=".aoc_tiles/tiles/2026/06.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day07.cs"><img src=".aoc_tiles/tiles/2026/07.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day08.cs"><img src=".aoc_tiles/tiles/2026/08.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day09.cs"><img src=".aoc_tiles/tiles/2026/09.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day10.cs"><img src=".aoc_tiles/tiles/2026/10.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day11.cs"><img src=".aoc_tiles/tiles/2026/11.gif" width="200px"></a>
+<a href="src/aoc/Year2026/Day12.cs"><img src=".aoc_tiles/tiles/2026/12.gif" width="200px"></a>
+
 ## :two::zero::two::five:
 
 This year I gave in to the AI hype and tried to build an AI workflow of solving AoC puzzles. Not to delegate writing code to LLMs, but to automate procesess such as:
