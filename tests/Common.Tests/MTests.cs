@@ -1,4 +1,3 @@
-using FluentAssertions.Formatting;
 
 namespace Common.Tests;
 
@@ -26,7 +25,7 @@ public class MTests
 			{ 1, 2 },
 			{ 4, 5 }
 		});
-		slice.Should().Be(expected);
+		slice.ShouldBe(expected);
 	}
 
 	[Test]
@@ -44,7 +43,7 @@ public class MTests
 			{ 0, 1 },
 			{ 3, 4 }
 		});
-		slice.Should().Be(expected);
+		slice.ShouldBe(expected);
 	}
 
 	[Test]
@@ -62,7 +61,7 @@ public class MTests
 			{ 4, 5 },
 			{ 7, 8 }
 		});
-		slice.Should().Be(expected);
+		slice.ShouldBe(expected);
 	}
 
 	[Test]
@@ -79,7 +78,7 @@ public class MTests
 		{
 			{ 8 }
 		});
-		slice.Should().Be(expected);
+		slice.ShouldBe(expected);
 	}
 
 	[Test]
@@ -97,7 +96,7 @@ public class MTests
 			{ 0, 1 },
 			{ 3, 4 },
 		});
-		slice.Should().Be(expected);
+		slice.ShouldBe(expected);
 	}
 
 	[Test]
@@ -111,7 +110,7 @@ public class MTests
 
 		// Assert - Should return empty map
 		var expected = M.Create(new int[0, 0]);
-		slice.Should().Be(expected);
+		slice.ShouldBe(expected);
 	}
 
 	[Test]
@@ -124,7 +123,7 @@ public class MTests
 		var rowSlice = map[1, 1..3];
 
 		// Assert
-		rowSlice.Should().Equal(4, 5);
+		rowSlice.ShouldBe(new[] { 4, 5 });
 	}
 
 	[Test]
@@ -137,7 +136,7 @@ public class MTests
 		var rowSlice = map[1, ..];
 
 		// Assert
-		rowSlice.Should().Equal(3, 4, 5);
+		rowSlice.ShouldBe(new[] { 3, 4, 5 });
 	}
 
 	[Test]
@@ -150,7 +149,7 @@ public class MTests
 		var rowSlice = map[1, 2..10];
 
 		// Assert - Should clamp to available columns
-		rowSlice.Should().Equal(5);
+		rowSlice.ShouldBe(new[] { 5 });
 	}
 
 	[Test]
@@ -163,7 +162,7 @@ public class MTests
 		var rowSlice = map[1, 10..15];
 
 		// Assert
-		rowSlice.Should().BeEmpty();
+		rowSlice.ShouldBeEmpty();
 	}
 
 	[Test]
@@ -176,7 +175,7 @@ public class MTests
 		var columnSlice = map[1..3, 1];
 
 		// Assert
-		columnSlice.Should().Equal(4, 7);
+		columnSlice.ShouldBe(new[] { 4, 7 });
 	}
 
 	[Test]
@@ -189,7 +188,7 @@ public class MTests
 		var columnSlice = map[.., 2];
 
 		// Assert
-		columnSlice.Should().Equal(2, 5, 8);
+		columnSlice.ShouldBe(new[] { 2, 5, 8 });
 	}
 
 	[Test]
@@ -202,7 +201,7 @@ public class MTests
 		var columnSlice = map[2..10, 1];
 
 		// Assert - Should clamp to available rows
-		columnSlice.Should().Equal(7);
+		columnSlice.ShouldBe(new[] { 7 });
 	}
 
 	[Test]
@@ -215,7 +214,7 @@ public class MTests
 		var columnSlice = map[10..15, 1];
 
 		// Assert
-		columnSlice.Should().BeEmpty();
+		columnSlice.ShouldBeEmpty();
 	}
 
 	[Test]
@@ -239,6 +238,6 @@ public class MTests
 			{ 2, 6 },
 			{ 3, 7 },
 		});
-		transposed.Should().Be(expected);
+		transposed.ShouldBe(expected);
 	}
 }

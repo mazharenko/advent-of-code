@@ -10,8 +10,8 @@ public class TemplateTests
 		);
 
 		var result = parser.AtEnd().TryParse("p=3434,8787;");
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().Be((3434, 8787));
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe((3434, 8787));
 	}
 
 	[Test]
@@ -22,8 +22,8 @@ public class TemplateTests
 		);
 
 		var result = parser.AtEnd().TryParse("p=3434,8787;");
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().Be((3434, 8787));
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe((3434, 8787));
 	}
 
 	[Test]
@@ -34,8 +34,8 @@ public class TemplateTests
 		);
 
 		var result = parser.AtEnd().TryParse("p=3434;");
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().Be(3434);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(3434);
 	}
 
 	[Test]
@@ -46,9 +46,9 @@ public class TemplateTests
 		);
 
 		var result = parser.TryParse("p=3434;v=9898");
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().Be(3434);
-		result.Remainder.ToStringValue().Should().Be("v=9898");
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(3434);
+		result.Remainder.ToStringValue().ShouldBe("v=9898");
 	}
 
 	[Test]
@@ -58,8 +58,8 @@ public class TemplateTests
 			$"{Character.AnyChar.Many().Text()}separator{Character.AnyChar.Many().Text()}"
 		);
 		var result = parser.AtEnd().TryParse("separatoseparatorseparato");
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().Be(("separato", "separato"));
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(("separato", "separato"));
 	}
 	
 	[Test]
@@ -69,7 +69,7 @@ public class TemplateTests
 			$"{Numerics.IntegerInt32}{Character.Letter.Many().Text()}literal"
 		);
 		var result = parser.AtEnd().TryParse("9245jlkakjsdfliteral");
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().Be((9245, "jlkakjsdf"));
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe((9245, "jlkakjsdf"));
 	}
 }

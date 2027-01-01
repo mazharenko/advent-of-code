@@ -10,8 +10,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Lines();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 	
 	[Test]
@@ -22,8 +22,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Lines();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 	
 	[Test]
@@ -34,8 +34,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Lines();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 
 	[Test]
@@ -46,8 +46,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Lines();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 	
 	[Test]
@@ -58,8 +58,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Lines();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 
 	[Test]
@@ -70,8 +70,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Lines();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 
 	[Test]
@@ -86,8 +86,8 @@ public class CombinatorsTests
 		var parser = Character.AnyChar.Many().Lines();
 		var result = parser.TryParse(source);
 		
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 
 	[Test]
@@ -98,8 +98,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Blocks();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 
 	[Test]
@@ -110,8 +110,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Blocks();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 
 	[Test]
@@ -122,8 +122,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Blocks();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 	
 	[Test]
@@ -134,8 +134,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Blocks();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 	
 	[Test]
@@ -146,8 +146,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Blocks();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 
 	[Test]
@@ -159,8 +159,8 @@ public class CombinatorsTests
 		var parser = Numerics.IntegerInt32.Lines().Blocks();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 
 	[Test]
@@ -174,8 +174,8 @@ public class CombinatorsTests
 			.ThenBlock(Numerics.IntegerInt32);
 		var result = parser.TryParse(source);
 		
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBeEquivalentTo(expected);	
 	}
 
 	[Test]
@@ -191,8 +191,8 @@ public class CombinatorsTests
 		var parser = Character.AnyChar.MapJagged();
 		var result = parser.TryParse(source);
 		
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 
 	[Test]
@@ -208,7 +208,7 @@ public class CombinatorsTests
 		var parser = Character.AnyChar.Map();
 		var result = parser.TryParse(source);
 
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBe(expected);
 	}
 }

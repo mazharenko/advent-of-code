@@ -14,7 +14,7 @@ public class SpanXTests
 				.Then(Numerics.IntegerInt32.ManyDelimitedBySpaces());
 		var result = parser.TryParse(source);
 		
-		result.HasValue.Should().BeTrue();
-		result.Value.Should().BeEquivalentTo(expected);
+		result.HasValue.ShouldBeTrue();
+		result.Value.ShouldBeEquivalentTo(expected);
 	}
 }

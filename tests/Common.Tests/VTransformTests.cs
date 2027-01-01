@@ -7,7 +7,7 @@ public class VTransformTests
 	{
 		var input = V.Create(2, 3);
 		var result = input * VTransform.RotateCw;
-		result.Should().Be(V.Create(3, -2));
+		result.ShouldBe(V.Create(3, -2));
 	}
 
 	[Test]
@@ -15,7 +15,7 @@ public class VTransformTests
 	{
 		var input = V.Create(2, 3);
 		var result = input * VTransform.RotateCcw;
-		result.Should().Be(V.Create(-3, 2));
+		result.ShouldBe(V.Create(-3, 2));
 	}
 
 	[Test]
@@ -23,7 +23,7 @@ public class VTransformTests
 	{
 		var input = V.Create(2, 3);
 		var result = input * VTransform.Rotate180;
-		result.Should().Be(V.Create(-2, -3));
+		result.ShouldBe(V.Create(-2, -3));
 	}
 
 	[Test]
@@ -31,7 +31,7 @@ public class VTransformTests
 	{
 		var input = V.Create(2, 3);
 		var result = input * VTransform.FlipX;
-		result.Should().Be(V.Create(-2, 3));
+		result.ShouldBe(V.Create(-2, 3));
 	}
 
 	[Test]
@@ -39,7 +39,7 @@ public class VTransformTests
 	{
 		var input = V.Create(2, 3);
 		var result = input * VTransform.FlipY;
-		result.Should().Be(V.Create(2, -3));
+		result.ShouldBe(V.Create(2, -3));
 	}
 
 	[Test]
@@ -47,7 +47,7 @@ public class VTransformTests
 	{
 		var input = V.Create(2, 3);
 		var result = input * VTransform.ReflectDiagonal;
-		result.Should().Be(V.Create(3, 2));
+		result.ShouldBe(V.Create(3, 2));
 	}
 
 	[Test]
@@ -55,7 +55,7 @@ public class VTransformTests
 	{
 		var input = V.Create(2, 3);
 		var result = input * VTransform.ReflectAntiDiagonal;
-		result.Should().Be(V.Create(-3, -2));
+		result.ShouldBe(V.Create(-3, -2));
 	}
 
 	[Test]
@@ -67,7 +67,7 @@ public class VTransformTests
 			{ 3, 4, 5 },
 		});
 		var result = source.Transform(VTransform.RotateCw);
-		result.Should().Be(M.Create(new[,]
+		result.ShouldBe(M.Create(new[,]
 		{
 			{ 3, 0 },
 			{ 4, 1 },
@@ -84,7 +84,7 @@ public class VTransformTests
 			{ 3, 4, 5 },
 		});
 		var result = source.Transform(VTransform.RotateCcw);
-		result.Should().Be(M.Create(new[,]
+		result.ShouldBe(M.Create(new[,]
 		{
 			{ 2, 5 },
 			{ 1, 4 },
@@ -101,7 +101,7 @@ public class VTransformTests
 			{ 3, 4, 5 },
 		});
 		var result = source.Transform(VTransform.Rotate180);
-		result.Should().Be(M.Create(new[,]
+		result.ShouldBe(M.Create(new[,]
 		{
 			{ 5, 4, 3 },
 			{ 2, 1, 0 },
@@ -117,7 +117,7 @@ public class VTransformTests
 			{ 3, 4, 5 },
 		});
 		var result = source.Transform(VTransform.Identity);
-		result.Should().Be(M.Create(new[,]
+		result.ShouldBe(M.Create(new[,]
 		{
 			{ 0, 1, 2 },
 			{ 3, 4, 5 },
@@ -133,7 +133,7 @@ public class VTransformTests
 			{ 3, 4, 5 },
 		});
 		var result = source.Transform(VTransform.FlipX);
-		result.Should().Be(M.Create(new[,]
+		result.ShouldBe(M.Create(new[,]
 		{
 			{ 3, 4, 5 },
 			{ 0, 1, 2 },
@@ -149,7 +149,7 @@ public class VTransformTests
 			{ 3, 4, 5 },
 		});
 		var result = source.Transform(VTransform.FlipY);
-		result.Should().Be(M.Create(new[,]
+		result.ShouldBe(M.Create(new[,]
 		{
 			{ 2, 1, 0 },
 			{ 5, 4, 3 },
@@ -165,7 +165,7 @@ public class VTransformTests
 			{ 3, 4, 5 },
 		});
 		var result = source.Transform(VTransform.ReflectDiagonal);
-		result.Should().Be(M.Create(new[,]
+		result.ShouldBe(M.Create(new[,]
 		{
 			{ 0, 3 },
 			{ 1, 4 },
@@ -182,7 +182,7 @@ public class VTransformTests
 			{ 3, 4, 5 },
 		});
 		var result = source.Transform(VTransform.ReflectAntiDiagonal);
-		result.Should().Be(M.Create(new[,]
+		result.ShouldBe(M.Create(new[,]
 		{
 			{ 5, 2 },
 			{ 4, 1 },
