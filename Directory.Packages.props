@@ -7,7 +7,7 @@
     <PackageVersion Include="mazharenko.AocAgent" Version="8.0.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.6.0" />
     <PackageVersion Include="Microsoft.Z3" Version="4.12.2" />
-    <PackageVersion Include="morelinq" Version="4.3.0" />
+    <PackageVersion Include="morelinq" Version="4.4.0" />
     <PackageVersion Include="NUnit" Version="3.13.3" />
     <PackageVersion Include="NUnit.Analyzers" Version="3.6.1" />
     <PackageVersion Include="NUnit3TestAdapter" Version="4.2.1" />
